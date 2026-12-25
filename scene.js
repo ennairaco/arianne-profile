@@ -8,7 +8,7 @@ tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d=e.key==='Arro
 const cv=$('#gl'),load=$('#load'),nav=$('nav'),stops=[...document.querySelectorAll('.stop')],links=[...document.querySelectorAll('nav a[href^="#"]:not(.me)')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -9% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 $('.menu').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
-$('#copy').onclick=async e=>{const b=e.currentTarget,a='arianne.gabrielle.co@student.ateneo.edu';try{await navigator.clipboard.writeText(a);b.textContent='Copied'}catch(_){b.textContent=a}setTimeout(()=>b.textContent='Copy my email',2600)};
+$('#copy').onclick=async e=>{const b=e.currentTarget,a='arianne.co0429@gmail.com';try{await navigator.clipboard.writeText(a);b.textContent='Copied'}catch(_){b.textContent=a}setTimeout(()=>b.textContent='Copy my email',2600)};
 const plain=e=>{e&&console.error(e);B.classList.add('nogl');B.classList.remove('intro');load.remove();addEventListener('scroll',bar,{passive:true})};
 let at='';const bar=()=>{const y=scrollY,h=innerHeight;B.classList.toggle('away',y>h*.25);let id='',past=false;for(const e of stops){const t=e.getBoundingClientRect().top;if(t<h*.45)id=e.id;if(t<h*.3)past=true}
  B.classList.toggle('past',past);if(id!==at){at=id;links.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}};
